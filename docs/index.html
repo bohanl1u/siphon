@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>SoundSnatcher — YouTube to MP3 or WAV with BPM and key in the filename</title>
+<title>Siphon — YouTube to MP3 or WAV with BPM and key in the filename</title>
 <meta name="description" content="A free, open-source local tool that turns a YouTube link into an MP3 or WAV and writes the detected BPM and musical key straight into the filename. Built for DJs and producers." />
-<link rel="canonical" href="https://bohanl1u.github.io/SoundSnatcher/" />
+<link rel="canonical" href="https://bohanl1u.github.io/siphon/" />
 
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://bohanl1u.github.io/SoundSnatcher/" />
-<meta property="og:title" content="SoundSnatcher — YouTube to MP3 or WAV, tagged with BPM and key" />
+<meta property="og:url" content="https://bohanl1u.github.io/siphon/" />
+<meta property="og:title" content="Siphon — YouTube to MP3 or WAV, tagged with BPM and key" />
 <meta property="og:description" content="Paste a link, get a clean audio file named the way a DJ library expects: Track Name - 128BPM - Fmin.mp3" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="SoundSnatcher — YouTube to MP3 or WAV, tagged with BPM and key" />
+<meta name="twitter:title" content="Siphon — YouTube to MP3 or WAV, tagged with BPM and key" />
 <meta name="twitter:description" content="Paste a link, get a clean audio file named the way a DJ library expects." />
 
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎧</text></svg>" />
@@ -22,12 +22,12 @@
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "name": "SoundSnatcher",
+  "name": "Siphon",
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "macOS, Linux, Windows",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   "license": "https://opensource.org/licenses/MIT",
-  "codeRepository": "https://github.com/bohanl1u/soundsnatcher-app",
+  "codeRepository": "https://github.com/bohanl1u/siphon-app",
   "description": "A local, open-source tool that converts a YouTube link into an MP3 or WAV file and writes the detected BPM and musical key into the download filename.",
   "featureList": [
     "MP3 at 128, 192, 256 or 320 kbps",
@@ -46,13 +46,13 @@
 <header class="nav">
   <a class="brand" href="#top">
     <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-    <span class="brand-name">Sound<span>Snatcher</span></span>
+    <span class="brand-name">Si<span>phon</span></span>
   </a>
   <nav class="nav-links">
     <a href="#install">Install</a>
     <a href="#accuracy">Accuracy</a>
     <a href="#faq">FAQ</a>
-    <a class="nav-cta" href="https://github.com/bohanl1u/soundsnatcher-app">GitHub</a>
+    <a class="nav-cta" href="https://github.com/bohanl1u/siphon-app">GitHub</a>
   </nav>
 </header>
 
@@ -69,7 +69,106 @@
 
     <div class="hero-cta">
       <a class="btn btn-primary" href="#install">Install it — free</a>
-      <a class="btn btn-ghost" href="https://github.com/bohanl1u/soundsnatcher-app">View source</a>
+      <a class="btn btn-ghost" href="https://github.com/bohanl1u/siphon-app">View source</a>
+    </div>
+
+    <!-- Animated siphon. Pure SVG + CSS: the depth comes from elliptical rims,
+         a perspective tilt on the stage and layered gradients, so there is no
+         model to download and nothing to block. -->
+    <div class="siphon-stage" aria-hidden="true">
+      <svg class="siphon-svg" viewBox="0 0 400 300" role="img">
+        <defs>
+          <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%"   stop-color="#ffffff" stop-opacity="0.16"/>
+            <stop offset="18%"  stop-color="#ffffff" stop-opacity="0.05"/>
+            <stop offset="55%"  stop-color="#ffffff" stop-opacity="0.02"/>
+            <stop offset="86%"  stop-color="#ffffff" stop-opacity="0.10"/>
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0.20"/>
+          </linearGradient>
+
+          <linearGradient id="liquid" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%"   stop-color="#3ee089"/>
+            <stop offset="55%"  stop-color="#12be60"/>
+            <stop offset="100%" stop-color="#058c42"/>
+          </linearGradient>
+
+          <linearGradient id="surface" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%"   stop-color="#8bffc4"/>
+            <stop offset="50%"  stop-color="#3ee089"/>
+            <stop offset="100%" stop-color="#12be60"/>
+          </linearGradient>
+
+          <linearGradient id="tubeWall" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%"   stop-color="#ffffff" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0.06"/>
+          </linearGradient>
+
+          <filter id="soften" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="7"/>
+          </filter>
+          <filter id="glowSm" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="2.4" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <!-- ambient pools of light under each vessel -->
+        <ellipse cx="100" cy="188" rx="60" ry="14" fill="#058c42" opacity="0.30" filter="url(#soften)"/>
+        <ellipse cx="300" cy="258" rx="62" ry="15" fill="#12be60" opacity="0.34" filter="url(#soften)"/>
+
+        <!-- ── source vessel ─────────────────────────────────────────── -->
+        <g class="vessel">
+          <path d="M56 95 L56 167 A44 13 0 0 0 144 167 L144 95 Z" fill="#0d1512" opacity="0.55"/>
+          <path class="src-liquid"
+                d="M58 118 L58 166 A42 12 0 0 0 142 166 L142 118 A42 12 0 0 1 58 118 Z"
+                fill="url(#liquid)"/>
+          <ellipse class="src-surface" cx="100" cy="118" rx="42" ry="12" fill="url(#surface)" opacity="0.95"/>
+          <path d="M56 95 L56 167 A44 13 0 0 0 144 167 L144 95 Z" fill="url(#glass)"/>
+          <ellipse cx="100" cy="95" rx="44" ry="13" fill="none" stroke="#ffffff" stroke-opacity="0.34" stroke-width="1.6"/>
+          <path d="M56 95 L56 167" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.4" fill="none"/>
+          <path d="M144 95 L144 167" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.4" fill="none"/>
+          <ellipse cx="74" cy="132" rx="5" ry="22" fill="#ffffff" opacity="0.13"/>
+        </g>
+
+        <!-- ── the tube ──────────────────────────────────────────────── -->
+        <g class="tube">
+          <path d="M100 118 C100 46 158 28 196 58 C232 86 286 112 300 166"
+                fill="none" stroke="#0d1512" stroke-width="17" stroke-linecap="round" opacity="0.75"/>
+          <path d="M100 118 C100 46 158 28 196 58 C232 86 286 112 300 166"
+                fill="none" stroke="url(#liquid)" stroke-width="10" stroke-linecap="round" opacity="0.55"/>
+          <path class="flow" d="M100 118 C100 46 158 28 196 58 C232 86 286 112 300 166"
+                fill="none" stroke="url(#surface)" stroke-width="9" stroke-linecap="round"
+                filter="url(#glowSm)"/>
+          <path d="M100 118 C100 46 158 28 196 58 C232 86 286 112 300 166"
+                fill="none" stroke="url(#tubeWall)" stroke-width="17" stroke-linecap="round"/>
+          <path d="M100 114 C101 50 157 34 194 63"
+                fill="none" stroke="#ffffff" stroke-opacity="0.30" stroke-width="2" stroke-linecap="round"/>
+        </g>
+
+        <!-- ── falling drops ─────────────────────────────────────────── -->
+        <g class="drops">
+          <ellipse class="drop d1" cx="300" cy="172" rx="3.4" ry="5" fill="url(#surface)"/>
+          <ellipse class="drop d2" cx="300" cy="172" rx="2.8" ry="4.2" fill="url(#surface)"/>
+          <ellipse class="drop d3" cx="300" cy="172" rx="3.1" ry="4.6" fill="url(#surface)"/>
+        </g>
+
+        <!-- ── receiving vessel ──────────────────────────────────────── -->
+        <g class="vessel">
+          <path d="M256 170 L256 239 A44 13 0 0 0 344 239 L344 170 Z" fill="#0d1512" opacity="0.55"/>
+          <path class="dst-liquid"
+                d="M258 208 L258 238 A42 12 0 0 0 342 238 L342 208 A42 12 0 0 1 258 208 Z"
+                fill="url(#liquid)"/>
+          <ellipse class="dst-surface" cx="300" cy="208" rx="42" ry="12" fill="url(#surface)" opacity="0.95"/>
+          <circle class="bub b1" cx="288" cy="230" r="2.4" fill="#ffffff" opacity="0.5"/>
+          <circle class="bub b2" cx="309" cy="234" r="1.8" fill="#ffffff" opacity="0.45"/>
+          <circle class="bub b3" cx="298" cy="236" r="2.1" fill="#ffffff" opacity="0.4"/>
+          <path d="M256 170 L256 239 A44 13 0 0 0 344 239 L344 170 Z" fill="url(#glass)"/>
+          <ellipse cx="300" cy="170" rx="44" ry="13" fill="none" stroke="#ffffff" stroke-opacity="0.34" stroke-width="1.6"/>
+          <path d="M256 170 L256 239" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.4" fill="none"/>
+          <path d="M344 170 L344 239" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.4" fill="none"/>
+          <ellipse cx="274" cy="205" rx="5" ry="20" fill="#ffffff" opacity="0.13"/>
+        </g>
+      </svg>
     </div>
 
     <!-- The payoff, shown rather than described. -->
@@ -105,7 +204,7 @@
       videos — install it locally for the unrestricted version.
     </p>
     <div class="demo-frame">
-      <iframe id="demo-iframe" title="SoundSnatcher live demo" loading="lazy"></iframe>
+      <iframe id="demo-iframe" title="Siphon live demo" loading="lazy"></iframe>
     </div>
   </section>
 
@@ -114,7 +213,7 @@
        to approve local network access — not a prompt worth showing anyone. -->
   <section id="local" class="local-detected">
     <div class="local-inner">
-      <p>Already running SoundSnatcher on this machine?</p>
+      <p>Already running Siphon on this machine?</p>
       <a class="btn btn-ghost" href="http://localhost:4747">Open your copy →</a>
     </div>
   </section>
@@ -173,8 +272,8 @@
         <span class="step-n">2</span>
         <div class="step-body">
           <h3>Clone and run</h3>
-          <div class="code"><code>git clone https://github.com/bohanl1u/soundsnatcher-app.git
-cd soundsnatcher-app
+          <div class="code"><code>git clone https://github.com/bohanl1u/siphon-app.git
+cd siphon-app
 npm install
 npm start</code><button class="copy" type="button">Copy</button></div>
         </div>
@@ -232,7 +331,7 @@ npm start</code><button class="copy" type="button">Copy</button></div>
     <details>
       <summary>How do I get the BPM and key into the filename?</summary>
       <p>
-        Tick <strong>Analyze key &amp; BPM</strong> before hitting Snatch. The download then
+        Tick <strong>Analyze key &amp; BPM</strong> before hitting Siphon. The download then
         arrives as <code>Track Name - 128BPM - Fmin.mp3</code>. The interface previews the
         exact filename before you download it, so nothing is a surprise.
       </p>
@@ -285,7 +384,7 @@ npm start</code><button class="copy" type="button">Copy</button></div>
     <details>
       <summary>What am I allowed to download with it?</summary>
       <p>
-        Only audio you have the rights to use. SoundSnatcher is a tool, and what you point it
+        Only audio you have the rights to use. Siphon is a tool, and what you point it
         at is your responsibility — respect copyright and the terms of the platform you're
         pulling from. It isn't affiliated with YouTube or Google.
       </p>
@@ -295,17 +394,17 @@ npm start</code><button class="copy" type="button">Copy</button></div>
   <section class="cta-end">
     <h2>Get it running in a minute</h2>
     <div class="hero-cta">
-      <a class="btn btn-primary" href="#install">Install SoundSnatcher</a>
-      <a class="btn btn-ghost" href="https://github.com/bohanl1u/soundsnatcher-app">Read the source</a>
+      <a class="btn btn-primary" href="#install">Install Siphon</a>
+      <a class="btn btn-ghost" href="https://github.com/bohanl1u/siphon-app">Read the source</a>
     </div>
   </section>
 </main>
 
 <footer class="foot">
-  <p>SoundSnatcher will always be free.</p>
+  <p>Siphon will always be free.</p>
   <p class="foot-fine">
     Open source under the MIT licence ·
-    <a href="https://github.com/bohanl1u/soundsnatcher-app">GitHub</a><br />
+    <a href="https://github.com/bohanl1u/siphon-app">GitHub</a><br />
     <a href="legal.html">Terms, privacy &amp; disclaimers</a><br />
     Not affiliated with YouTube or Google. Only download audio you have the rights to use.
   </p>

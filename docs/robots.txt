@@ -30,4 +30,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://bohanl1u.github.io/SoundSnatcher/sitemap.xml
+Sitemap: https://bohanl1u.github.io/siphon/sitemap.xml

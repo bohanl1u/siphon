@@ -1,22 +1,22 @@
-# SoundSnatcher — website
+# Siphon — website
 
-The landing page for SoundSnatcher, served at
-**<https://bohanl1u.github.io/SoundSnatcher/>** by GitHub Pages from `docs/`.
+The landing page for Siphon, served at
+**<https://bohanl1u.github.io/siphon/>** by GitHub Pages from `docs/`.
 
 ## 👉 Looking for the tool itself?
 
 The thing you download and run lives in a separate repository:
 
-### **[github.com/bohanl1u/soundsnatcher-app](https://github.com/bohanl1u/soundsnatcher-app)**
+### **[github.com/bohanl1u/siphon-app](https://github.com/bohanl1u/siphon-app)**
 
 ```bash
 brew install node yt-dlp ffmpeg
-git clone https://github.com/bohanl1u/soundsnatcher-app.git
-cd soundsnatcher-app
+git clone https://github.com/bohanl1u/siphon-app.git
+cd siphon-app
 npm install && npm start
 ```
 
-This repository holds only the website. Nothing here is needed to run SoundSnatcher.
+This repository holds only the website. Nothing here is needed to run Siphon.
 
 ## What's in here
 
@@ -50,8 +50,8 @@ It expects the tool checked out alongside this repository:
 
 ```
 ~/Documents/
-├── soundsnatcher/       ← this repo (website)
-└── soundsnatcher-app/   ← the tool
+├── siphon/       ← this repo (website)
+└── siphon-app/   ← the tool
 ```
 
 Point `APP_DIR` somewhere else if your layout differs.

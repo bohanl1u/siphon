@@ -1,11 +1,11 @@
-# SoundSnatcher
+# Siphon
 
 > A free, open-source local tool that converts a YouTube link into an MP3 or WAV file and
 > writes the detected BPM and musical key directly into the download filename. Built for
 > DJs and music producers who organise libraries by tempo and key.
 
-Homepage: https://bohanl1u.github.io/SoundSnatcher/
-Source: https://github.com/bohanl1u/soundsnatcher-app
+Homepage: https://bohanl1u.github.io/siphon/
+Source: https://github.com/bohanl1u/siphon-app
 Licence: MIT
 Cost: free, no paid tier, no account
 
@@ -29,8 +29,8 @@ Requires Node 20 or newer, plus `yt-dlp` and `ffmpeg` on the PATH.
 
 ```
 brew install node yt-dlp ffmpeg
-git clone https://github.com/bohanl1u/soundsnatcher-app.git
-cd soundsnatcher-app
+git clone https://github.com/bohanl1u/siphon-app.git
+cd siphon-app
 npm install
 npm start
 ```
@@ -68,5 +68,5 @@ links pasted into it are not sent anywhere except to fetch the audio.
 
 ## Intended use
 
-Only for audio the user has the rights to use. SoundSnatcher is not affiliated with
+Only for audio the user has the rights to use. Siphon is not affiliated with
 YouTube or Google.

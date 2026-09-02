@@ -1,4 +1,4 @@
-/* SoundSnatcher landing page.
+/* Siphon landing page.
  *
  * The page is static and always available. The live demo section is hidden by
  * default and only appears if a running instance answers its health check —
@@ -147,4 +147,4 @@ initReveal();
 // A throw inside initDemo would otherwise vanish into an unhandled rejection and
 // look identical to "the demo is offline" — which is exactly how a stale
 // reference in here once went unnoticed.
-initDemo().catch((err) => console.error('[soundsnatcher] demo probe failed:', err));
+initDemo().catch((err) => console.error('[siphon] demo probe failed:', err));

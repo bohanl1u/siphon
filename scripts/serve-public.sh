@@ -17,9 +17,9 @@ set -euo pipefail
 PORT="${PORT:-4747}"
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # The tool lives in its own repository; this one only holds the website.
-APP_DIR="${APP_DIR:-$(cd "$DIR/.." && pwd)/soundsnatcher-app}"
+APP_DIR="${APP_DIR:-$(cd "$DIR/.." && pwd)/siphon-app}"
 CONFIG="$DIR/docs/demo.json"
-LOG="$(mktemp -t soundsnatcher-tunnel)"
+LOG="$(mktemp -t siphon-tunnel)"
 
 SERVER_PID=""
 TUNNEL_PID=""
@@ -40,7 +40,7 @@ command -v cloudflared >/dev/null || {
 [ -f "$APP_DIR/server.js" ] || {
   echo "Cannot find the tool at: $APP_DIR"
   echo "Clone it next to this repo, or set APP_DIR:"
-  echo "  git clone https://github.com/bohanl1u/soundsnatcher-app.git"
+  echo "  git clone https://github.com/bohanl1u/siphon-app.git"
   exit 1
 }
 
@@ -85,7 +85,7 @@ trap cleanup EXIT INT TERM
 # Bound to loopback deliberately. The tunnel is the only way in, which is what
 # makes TRUST_PROXY safe — otherwise anyone on the LAN could send a forged
 # CF-Connecting-IP header and hand themselves a fresh rate-limit bucket.
-echo "Starting SoundSnatcher (public mode) on 127.0.0.1:$PORT"
+echo "Starting Siphon (public mode) on 127.0.0.1:$PORT"
 HOST=127.0.0.1 PORT="$PORT" PUBLIC_MODE=true TRUST_PROXY=true \
   node "$APP_DIR/server.js" &
 SERVER_PID=$!
@@ -112,8 +112,8 @@ echo "  Demo URL: $URL"
 publish "$URL" "Demo online"
 PUBLISHED=1
 echo
-echo "  Landing page: https://bohanl1u.github.io/SoundSnatcher/"
-echo "  Limits: 3 snatches/min per IP, 2 concurrent, 20 min max per video"
+echo "  Landing page: https://bohanl1u.github.io/siphon/"
+echo "  Limits: 3 siphons/min per IP, 2 concurrent, 20 min max per video"
 echo
 echo "Leave this running. Ctrl-C takes the demo offline."
 wait "$SERVER_PID"
